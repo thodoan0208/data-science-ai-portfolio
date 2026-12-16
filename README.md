@@ -65,6 +65,7 @@ techniques, rigorous evaluation and actionable recommendations.
 |---|---|---|
 | [Retail Demand Forecasting](https://github.com/thodoan0208/m5-demand-forecasting) | Feature Engineering, Gradient Boosting, Chronological Validation | Time Series |
 | [A/B Testing & Uplift Analysis](https://github.com/thodoan0208/ab-testing-uplift-analysis) | Hypothesis Testing, T-Learner, Qini, AUUC | Experimentation |
+| [Olist-style Repeat Purchase Prediction](https://github.com/thodoan0208/applied-data-science-projects/tree/main/02-olist-repeat-purchase) | SQL Customer Snapshots, Temporal Validation, Logistic Regression, Gradient Boosting | Product Retention / Classification |
 | [Marketing Mix Modeling](https://github.com/thodoan0208/Marketing-Mix-Modeling-Budget-Optimization) | Regression, Adstock, Saturation, Optimization | Applied Data Science |
 | [Customer Segmentation & Customer Value](https://github.com/thodoan0208/Customer-Segmentation-LTV-Prediction) | RFM Analysis, K-Means Clustering | Unsupervised Learning |
 | [AI Data Analyst Chatbot & Dissertation](https://github.com/thodoan0208/Dissertation-) | NLP, Conversational Analytics, Exploratory Analysis | Artificial Intelligence |
@@ -93,11 +94,9 @@ inventory planning and commercial decision-making.
 - MAE — Mean Absolute Error.
 - RMSE — Root Mean Squared Error.
 - WAPE — Weighted Absolute Percentage Error.
-- Rolling one-step-ahead forecast evaluation.
+- Six fixed-origin seven-day backtests at SKU level, with leakage tests and WAPE/MAE/RMSE/bias.
 
-The project uses synthetic retail data. The validation
-represents rolling daily reforecasting rather than a
-single long-horizon production forecast.
+The updated fixed-origin evaluation uses synthetic retail data: WAPE 10.67% for gradient boosting versus 13.72% for seasonal naive. The optional public Kaggle M5 loader has not been executed on actual M5 files; official WRMSSE is out of scope.
 
 [View Full Project](https://github.com/thodoan0208/m5-demand-forecasting)
 
@@ -138,7 +137,7 @@ purchase response.
 | Experiments | 4 |
 | Uplift Training Users | 14,400 |
 | Uplift Holdout Users | 9,600 |
-| Automated Quality Tests | 28 Passed |
+| Automated Quality Tests | 33 Passed |
 
 ![Experiment Analysis](https://raw.githubusercontent.com/thodoan0208/ab-testing-uplift-analysis/main/assets/experiment_dashboard.png)
 
@@ -253,6 +252,41 @@ This work does not represent a clinically validated
 prediction system or production healthcare application.
 
 [View Full Project](https://github.com/thodoan0208/Dissertation-)
+
+---
+
+## Project 06 — Olist-style Repeat Purchase Prediction
+
+**Python | SQL | Classification | Customer Retention**
+
+Rank previously observed customers by their probability of placing another order within 90 days. This is a reproducible independent portfolio case, not a company deployment.
+
+### Methodology
+
+- Stable customer identity and point-in-time SQL/Python snapshots.
+- Recency, frequency, tenure and recent order counts.
+- Three training cutoffs, validation and temporal test; no overlapping label windows.
+- Logistic regression and histogram gradient boosting, selected on validation average precision.
+- Duplicate-key, SQL reconciliation and future-feature leakage tests.
+
+### Synthetic Holdout Results
+
+| Metric | Result |
+|---|---:|
+| Fictional customers | 11,000 |
+| Order events | 23,661 |
+| Holdout customers | 9,415 |
+| ROC-AUC | 0.9161 |
+| Average precision | 0.6011 |
+| Precision in top 20% | 41.21% |
+| Population repeat-order rate | 10.53% |
+| Automated tests | 11 passed |
+
+![Synthetic repeat-order propensity dashboard](https://raw.githubusercontent.com/thodoan0208/applied-data-science-projects/main/02-olist-repeat-purchase/assets/retention_dashboard.svg)
+
+All results above are synthetic; the public Olist loader was tested on fixtures, not actual Kaggle files. Ranking lift does not establish incremental campaign effect.
+
+[View Full Project](https://github.com/thodoan0208/applied-data-science-projects/tree/main/02-olist-repeat-purchase) · [Vietnamese interview walkthrough](https://github.com/thodoan0208/applied-data-science-projects/blob/main/02-olist-repeat-purchase/docs/interview_walkthrough_VI.md)
 
 ---
 
@@ -373,7 +407,7 @@ Academic areas:
 ## Portfolio Scope & Reproducibility
 
 The forecasting, experimentation, marketing mix modeling
-and customer segmentation projects use synthetic datasets.
+customer segmentation and Olist-style repeat purchase projects use synthetic datasets.
 
 Each repository documents its data sources, analytical
 methodology, source code, execution status and limitations.
