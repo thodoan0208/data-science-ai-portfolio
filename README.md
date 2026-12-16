@@ -66,9 +66,10 @@ techniques, rigorous evaluation and actionable recommendations.
 | [Retail Demand Forecasting](https://github.com/thodoan0208/m5-demand-forecasting) | Feature Engineering, Gradient Boosting, Chronological Validation | Time Series |
 | [A/B Testing & Uplift Analysis](https://github.com/thodoan0208/ab-testing-uplift-analysis) | Hypothesis Testing, T-Learner, Qini, AUUC | Experimentation |
 | [Olist-style Repeat Purchase Prediction](https://github.com/thodoan0208/applied-data-science-projects/tree/main/02-olist-repeat-purchase) | SQL Customer Snapshots, Temporal Validation, Logistic Regression, Gradient Boosting | Product Retention / Classification |
+| [AI Analytics Assistant](https://github.com/thodoan0208/applied-data-science-projects/tree/main/05-ai-analytics-assistant) | Offline Intent Classification, Metric Catalog, Read-only SQL, Verification | Applied AI / Product Analytics |
 | [Marketing Mix Modeling](https://github.com/thodoan0208/Marketing-Mix-Modeling-Budget-Optimization) | Regression, Adstock, Saturation, Optimization | Applied Data Science |
 | [Customer Segmentation & Customer Value](https://github.com/thodoan0208/Customer-Segmentation-LTV-Prediction) | RFM Analysis, K-Means Clustering | Unsupervised Learning |
-| [AI Data Analyst Chatbot & Dissertation](https://github.com/thodoan0208/Dissertation-) | NLP, Conversational Analytics, Exploratory Analysis | Artificial Intelligence |
+| [AI Data Analyst Chatbot & Dissertation](https://github.com/thodoan0208/healthcare-nlp-ml-research) | NLP, Conversational Analytics, Exploratory Analysis | Artificial Intelligence |
 
 ---
 
@@ -287,6 +288,27 @@ Rank previously observed customers by their probability of placing another order
 All results above are synthetic; the public Olist loader was tested on fixtures, not actual Kaggle files. Ranking lift does not establish incremental campaign effect.
 
 [View Full Project](https://github.com/thodoan0208/applied-data-science-projects/tree/main/02-olist-repeat-purchase) · [Vietnamese interview walkthrough](https://github.com/thodoan0208/applied-data-science-projects/blob/main/02-olist-repeat-purchase/docs/interview_walkthrough_VI.md)
+
+---
+
+## Project 07 — AI Analytics Assistant
+
+**Python | NLP | SQL | Product Analytics**
+
+A local offline assistant for natural-language KPI questions over fictional mobile-app acquisition cohorts. Bilingual intent classification and guardrails select a fixed parameterized query from a metric catalog. The response includes the formula, cohort dates, numerator, denominator and SQL evidence.
+
+| Validation | Result |
+|---|---:|
+| Automated tests | 10 passed |
+| KPI/date/channel reconciliation cases | 90 |
+| Curated prompt outcomes | 23/24 |
+| Expected abstentions | 12/12 |
+
+![AI analytics architecture](https://raw.githubusercontent.com/thodoan0208/applied-data-science-projects/main/05-ai-analytics-assistant/assets/architecture.svg)
+
+This is an offline NLP demo using synthetic data, not an LLM/RAG agent or production deployment. The small prompt set is development evidence, not a real-user accuracy benchmark.
+
+[View Full Project](https://github.com/thodoan0208/applied-data-science-projects/tree/main/05-ai-analytics-assistant)
 
 ---
 
